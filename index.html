@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Digital Forensics Portfolio | Seif El-Din Mohamed Gamal</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Cairo:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<button class="theme" onclick="var r=document.documentElement,d=getComputedStyle(r).colorScheme.indexOf('dark')>-1;r.dataset.theme=d?'light':'dark'">◐ Theme</button>
+<div class="wrap">
+<header class="hero">
+<div class="tag">DIGITAL FORENSICS PORTFOLIO</div>
+<div class="big" onclick="document.getElementById('a1').scrollIntoView()">FORENSICS</div>
+<p class="sub">Four activities, one theme: the network packet dump. Workforce analysis, lab, incident investigation and media sanitization.</p>
+<div class="me"><b>Student</b><span>Seif El-Din Mohamed Gamal</span><b>Student ID</b><span>2355167</span><b>Course</b><span>Digital Forensics</span><b>Faculty</b><span>Faculty of Artificial Intelligence</span><b>Department</b><span>Cybersecurity</span></div>
+<div class="hint">▼ Tap any big word to open it, tap again to close ▼</div>
+</header>
+
+<section class="act" id="a1"><button class="head"><span class="n">ACTIVITY 01</span><span class="w">NICE</span><span class="d">Workforce analysis for network forensics · NICE Framework v2.2.0</span><span class="t">+</span></button>
+<div class="body"><div class="in">
+<h3>Introduction</h3>
+<p>Network forensics is the part of digital forensics that captures, preserves and analyzes network traffic, such as a packet dump (PCAP), to reconstruct events. It needs protocol and OS knowledge, repeatable methods, evidence integrity, documentation and clear reporting. This activity maps three NICE work roles to the knowledge, skills and tasks (KSTs) needed to handle a packet dump.</p>
+<h3>NICE Framework</h3>
+<p>NICE gives a common language for cybersecurity work: categories, work roles, competency areas and Task, Knowledge and Skill (TKS) statements. Version 2.2.0 is used as a competency-mapping reference, not as a certification or proof of qualification.</p>
+<div class="tw"><table><tr><th>Resource</th><th>Use</th></tr><tr><td>NIST NICE Resource Center</td><td>Official source of current components</td></tr><tr><td>NICE Components v2.2.0</td><td>Work roles, competency areas, TKS</td></tr><tr><td>Wireshark / tshark</td><td>Packet dump analysis used in Activity 2</td></tr><tr><td>Excel / Google Sheets</td><td>Role and KST mapping tables</td></tr></table></div>
+<h3>Selected work roles</h3>
+<div class="tw"><table><tr><th>Role</th><th>ID</th><th>Packet dump relevance</th></tr><tr><td>Digital Forensics</td><td>PD-WRL-002 (Protection and Defense)</td><td>Analyzes capture evidence from security incidents to support mitigation, such as finding the hosts, protocols and indicators involved.</td></tr><tr><td>Digital Evidence Analysis</td><td>IN-WRL-002 (Investigation)</td><td>Collects, hashes, examines and preserves the PCAP with controlled, documented techniques.</td></tr><tr><td>Cybercrime Investigation</td><td>IN-WRL-001 (Investigation)</td><td>Uses packet evidence to build leads in an intrusion or exfiltration investigation.</td></tr></table></div>
+<h3>Competency mapping (K / S / T)</h3>
+<div class="tw"><table><tr><th>Role</th><th>Knowledge</th><th>Skills</th><th>Tasks</th></tr><tr><td>Digital Forensics</td><td>TCP/IP, DNS, HTTP, TLS; packet structure; OS and network behavior; forensic methodology</td><td>Filter and correlate packets, follow streams, interpret anomalies, document results</td><td>Review a capture from an incident, identify indicators, report findings supporting mitigation</td></tr><tr><td>Digital Evidence Analysis</td><td>Capture sources (tap, SPAN, host); PCAP formats; hashing; preservation and integrity</td><td>Collect and hash captures, work on copies, verify integrity, keep records</td><td>Acquire the dump with authorization, hash it, examine a copy, document every step</td></tr><tr><td>Cybercrime Investigation</td><td>Intrusion and exfiltration patterns; legal limits on interception; investigative process</td><td>Develop leads from traffic, separate fact from hypothesis, communicate accurately</td><td>Link traffic to the investigative question, coordinate evidence steps, document findings</td></tr></table></div>
+<div class="note">These are analytical summaries, not verbatim NICE statements. For exact traceability, append the TKS IDs and full wording from the v2.2.0 spreadsheet.</div>
+<h3>Entry-level gap analysis (network forensics)</h3>
+<div class="tw"><table><tr><th>Competency</th><th>Entry-level expectation</th><th>Development action</th></tr><tr><td>Networking and protocols</td><td>TCP/IP layers, handshakes, DNS, HTTP, TLS basics</td><td>Read protocol fields in sample captures</td></tr><tr><td>Packet analysis tools</td><td>Open a PCAP, use display filters, statistics, follow streams</td><td>Practice Wireshark and tshark on educational datasets</td></tr><tr><td>Evidence handling</td><td>Capture preservation, SHA-256, chain of custody</td><td>Hash before and after every exercise and keep logs</td></tr><tr><td>Analytical reasoning</td><td>Separate observation, interpretation, conclusion</td><td>Findings table with confidence and limits</td></tr><tr><td>Technical reporting</td><td>Methods, results, limitations, references</td><td>Peer-reviewed concise writing</td></tr><tr><td>Legal and ethics</td><td>Authorization to capture, privacy of payloads, scope</td><td>Study interception law and institutional rules</td></tr></table></div>
+<h3>Conclusion</h3>
+<p>The three roles are complementary: analysis for defensive mitigation, controlled handling of the capture, and investigation of intrusion or exfiltration. A learner needs strong protocol knowledge, tool practice, hashing and chain-of-custody discipline, and must stay within the authority to capture and analyze traffic.</p>
+<p><small>References: NIST NICE Framework Current Versions and Components v2.2.0 (nist.gov/nice); NICE Work Role Videos; Digital Forensics Activity Handbook, Activity 1.</small></p>
+</div></div></section>
+
+<section class="act" id="a2"><button class="head"><span class="n">ACTIVITY 02</span><span class="w">PACKETS</span><span class="d">Network Packet Dump laboratory · Wireshark &amp; tshark</span><span class="t">+</span></button>
+<div class="body"><div class="in">
+<div class="note"><b>Evidence integrity:</b> the results below come from a capture generated by the examiner on the loopback interface of a Kali Linux VM (a local Python HTTP server queried with curl). It is a controlled lab capture, not real network traffic. The figures are phone photos of the VM screen. Command-line tools (tshark, capinfos, sha256sum) were used instead of the Wireshark GUI.</div>
+<h3>Laboratory overview</h3>
+<p><b>Title:</b> Network Packet Dump Analysis with Wireshark. The lab shows how to examine an authorized packet capture (PCAP/PCAPNG): profile the traffic, reconstruct conversations and streams, spot anomalies, build a timeline, hash the capture, and report with limits stated.</p>
+<h3>Learning objectives</h3>
+<ul><li>Define the investigation purpose and the capture’s scope and source.</li><li>Open a packet dump and keep the original read-only.</li><li>Profile protocols, conversations and endpoints.</li><li>Use display filters to isolate DNS, HTTP, TLS and TCP anomalies.</li><li>Reassemble streams and export transferred objects safely.</li><li>Calculate SHA-256 and explain calculation versus verification.</li><li>Report observations without overstating negative findings.</li></ul>
+<h3>Investigation scenario</h3>
+<p>Training simulation: the examiner generates a small packet dump (10 HTTP conversations between a curl client and a local web server on 127.0.0.1:8080, half requesting <code>/</code> and half a missing page) and analyzes it to describe hosts, protocols, timing and volume. The scenario is hypothetical and shows no misconduct.</p>
+<h3>Hardware and software</h3>
+<div class="tw"><table><tr><th>Component</th><th>Specification</th></tr><tr><td>Workstation</td><td>Lenovo LOQ 15IRX9 (machine type 83DV)</td></tr><tr><td>CPU</td><td>Intel Core i7-13650HX (13th gen) · 14 cores, 20 threads · 2.60 GHz base</td></tr><tr><td>GPU</td><td>NVIDIA GeForce RTX 3050 · 6 GB dedicated memory · DirectX 12</td></tr><tr><td>RAM</td><td>24 GB DDR5 · 5200 MT/s · 2 of 2 slots used</td></tr><tr><td>Storage</td><td>About 1 TB NVMe SSD</td></tr><tr><td>OS</td><td>Windows 11 Pro, 64-bit, build 26200</td></tr><tr><td>Other</td><td>Virtualization enabled · BIOS NECN41WW · Manufacturer: Lenovo</td></tr><tr><td>Analysis environment</td><td>Kali Linux (kernel 6.19.14+kali-amd64) in a VMware virtual machine on the host above</td></tr><tr><td>sha256sum / capinfos / tshark</td><td>Hashing and capture analysis on Kali</td></tr><tr><td>Packet dump</td><td><code>network_capture.pcap</code>, generated by the examiner on interface <code>lo</code> (loopback), 15-second capture window</td></tr></table></div>
+<ul><li>Keep the original capture read-only and work on a copy.</li><li>Use only an authorized capture; never analyze real user traffic without permission.</li><li>Do not open exported executables outside an isolated VM.</li><li>Store case files, exports and screenshots apart from the original.</li></ul>
+<h3>Workflow</h3>
+<div class="flow"><span>Prepare workstation</span><i>→</i><span>Hash original</span><i>→</i><span>Copy + open in Wireshark</span><i>→</i><span>Profile traffic</span><i>→</i><span>Filter + follow streams</span><i>→</i><span>Timeline</span><i>→</i><span>Export objects</span><i>→</i><span>Re-hash + report</span></div>
+<h3>Step-by-step procedure</h3>
+<ol>
+<li><b>Hash the original.</b> <code>sha256sum network_capture.pcap</code> (Windows: <code>Get-FileHash</code>). Save the full output.</li>
+<li><b>Work on a copy.</b> Open the copy via File → Open and note the case time zone.</li>
+<li><b>Capture properties.</b> Statistics → Capture File Properties: packet count, duration, link type, first/last packet times.</li>
+<li><b>Protocol Hierarchy.</b> Statistics → Protocol Hierarchy, or <code>tshark -r capture.pcap -q -z io,phs</code>.</li>
+<li><b>Conversations and Endpoints.</b> Statistics → Conversations / Endpoints. Rank by bytes and packets to find the busiest hosts.</li>
+<li><b>Display filters.</b> <code>dns</code> · <code>http.request</code> · <code>tls.handshake.type==1</code> · <code>tcp.flags.syn==1 &amp;&amp; tcp.flags.ack==0</code> · <code>tcp.analysis.retransmission</code> · <code>ip.addr==x.x.x.x</code>.</li>
+<li><b>Follow streams.</b> Right-click a packet → Follow → TCP Stream. Record the stream index and what is readable. Encrypted payloads stay unreadable.</li>
+<li><b>Timeline.</b> Statistics → I/O Graph and sort by time. Identify bursts and silences, and interpret them only with corroboration.</li>
+<li><b>Expert Information.</b> Analyze → Expert Information for retransmissions, resets and malformed packets.</li>
+<li><b>Export objects.</b> File → Export Objects → HTTP. Hash every exported file and keep it isolated.</li>
+<li><b>Re-hash the original</b> and compare it with step 1.</li>
+</ol>
+<h3>Results record</h3>
+<div class="tw"><table><tr><th>Area</th><th>Observed result</th><th>Interpretation / limit</th></tr>
+<tr><td>Capture file</td><td>network_capture.pcap, nanosecond pcap, Ethernet encapsulation, 22 kB, 120 packets, duration 0.4406 s (14:51:19.397 to 14:51:19.838 on 2026-12-07), average 272 packets/s, average packet size 167.58 bytes</td><td>Describes this short lab capture only</td></tr>
+<tr><td>SHA-256</td><td><code>3d7f296bb6d324461ef5ef0c1c7039f01f0c217bcf48494d8e11019b1e9112a8</code></td><td>Same value appears in the sha256sum and capinfos output; it is a calculation, not a comparison with an external reference</td></tr>
+<tr><td>Protocol hierarchy</td><td>All 120 frames (20,110 bytes) are eth, ip, tcp. HTTP: 20 frames, 11,635 bytes; of these, text bodies: 10 frames, 10,160 bytes</td><td>No DNS, UDP or TLS because the traffic is local HTTP</td></tr>
+<tr><td>TCP conversations</td><td>Conversations are 127.0.0.1:(ephemeral port) to 127.0.0.1:8080. In the visible rows (source ports 50566, 50568, 50572, 50576, 50586), each has 12 frames; sizes alternate between 2,608 and 1,414 bytes; durations are 0.0047 to 0.0243 s</td><td>120 frames at 12 per conversation fits 10 conversations; only 5 are visible in the photo. The two sizes fit the two requested paths but this is not proven by the capture view shown</td></tr>
+<tr><td>HTTP request list</td><td>Not shown in the photos</td><td>Pending: run the <code>http.request</code> field export again and add it</td></tr>
+<tr><td>Anomalies</td><td>None observed in the figures shown</td><td>Only the displayed statistics were reviewed</td></tr></table></div>
+<h3>Lab evidence</h3>
+<figure class="fig"><img alt="Terminal on Kali showing the capture commands, date, kernel and the SHA-256 of network_capture.pcap" src="images/activity-2-evidence-1.jpg"><figcaption>Figure 1. Capture commands, run time (Mon Dec 7 2026, 02:51 PM EST), kernel and SHA-256 of the capture.</figcaption></figure>
+<figure class="fig"><img alt="capinfos output for network_capture.pcap" src="images/activity-2-evidence-2.jpg"><figcaption>Figure 2. capinfos: 120 packets, 22 kB, duration 0.44 s, SHA-256 and SHA-1.</figcaption></figure>
+<figure class="fig"><img alt="tshark protocol hierarchy and TCP conversations" src="images/activity-2-evidence-3.jpg"><figcaption>Figure 3. Protocol hierarchy (eth, ip, tcp, http) and TCP conversations on 127.0.0.1:8080.</figcaption></figure>
+<h3>Verification</h3>
+<ul><li>A hash calculation is not integrity verification until compared with a trusted reference or a before-and-after value.</li><li>Record algorithm, full path, date/time, operator and result.</li><li>Report “integrity confirmed” only after a valid comparison.</li><li>Peer validation (Task 6) is pending until another team follows the manual and logs their findings.</li></ul>
+<h3>Troubleshooting</h3>
+<div class="tw"><table><tr><th>Issue</th><th>Action</th></tr><tr><td>No packets or empty list</td><td>Clear the display filter, check the file type and link layer</td></tr><tr><td>Streams unreadable</td><td>Traffic is likely encrypted (TLS); report it, do not guess</td></tr><tr><td>Truncated or malformed capture</td><td>Note it as a limitation and re-obtain the file if possible</td></tr><tr><td>Wrong timestamps</td><td>Record the time zone; separate stored time from displayed time</td></tr><tr><td>Capture file not created in the home folder (“Permission denied”) when tshark runs with sudo</td><td>Record to /tmp, then copy the file to the home folder and fix ownership (done in this lab)</td></tr><tr><td>No internet in the VM (ping 8.8.8.8 at 100% loss, DNS failure)</td><td>External DNS and HTTPS could not be captured, so the loopback interface was used and the limit is stated</td></tr><tr><td>Wrong path error</td><td>Run the command in the folder that holds the file and quote the path</td></tr></table></div>
+<h3>Conclusion</h3>
+<p>The workflow covers hashing, profiling, filtering, stream reconstruction, timeline analysis and reporting for a packet dump. Conclusions must stay inside what the capture shows; missing, encrypted or filtered traffic is a limitation, not proof of absence.</p>
+<p><small>References: Wireshark User’s Guide (wireshark.org); tshark manual; Microsoft Learn, Get-FileHash; Digital Forensics Activity Handbook, Activity 2.</small></p>
+</div></div></section>
+
+<section class="act" id="a3"><button class="head"><span class="n">ACTIVITY 03</span><span class="w">INCIDENT</span><span class="d">Packet dump investigation · training scenario</span><span class="t">+</span></button>
+<div class="body"><div class="in">
+<div class="note"><b>Training scenario:</b> this case is hypothetical and built around a packet dump. It is not a real incident, and no real organization, host or person is described. Values written “Pending” come from the capture once you analyze it.</div>
+<h3>Executive summary</h3>
+<p>An organization reports that a workstation may have sent data to an outside host. A packet dump taken at the network edge is provided. The examiner must classify the incident, identify evidence sources, preserve the capture, rebuild a cautious timeline, test hypotheses and recommend controls. The study is capture-based: without host logs or endpoint images, claims about who or what caused the traffic stay hypotheses.</p>
+<h3>Information gathering and source evaluation</h3>
+<div class="tw"><table><tr><th>Source</th><th>Information used</th><th>Limit</th></tr><tr><td>Packet dump (PCAP)</td><td>Hosts, protocols, timing, volumes</td><td>Shows traffic only; encrypted payloads unreadable</td></tr><tr><td>Firewall and proxy logs</td><td>Allowed and blocked connections</td><td>Needs time sync with the capture</td></tr><tr><td>DNS server logs</td><td>Queried domains and clients</td><td>A query is not proof of a connection</td></tr><tr><td>Endpoint logs (if available)</td><td>Process and user context</td><td>Not supplied in this scenario</td></tr></table></div>
+<h3>Incident classification</h3>
+<div class="tw"><table><tr><th>Dimension</th><th>Assessment</th></tr><tr><td>Type</td><td>Suspected data exfiltration or command-and-control traffic</td></tr><tr><td>Primary property</td><td>Confidentiality of internal data</td></tr><tr><td>Secondary</td><td>Integrity (possible compromised host); availability not indicated</td></tr><tr><td>Environment</td><td>Workstation behind a gateway where the capture was taken</td></tr><tr><td>Scope</td><td>Unknown until the dump is analyzed</td></tr></table></div>
+<h3>Potential evidence in the packet dump</h3>
+<div class="tw"><table><tr><th>Artifact</th><th>What to look for</th><th>Forensic value</th></tr><tr><td>DNS queries</td><td>Rare, long or high-volume domains, odd TXT queries</td><td>Possible tunneling or C2 lookups</td></tr><tr><td>TCP conversations</td><td>Large outbound transfers, periodic beacons</td><td>Exfiltration or beaconing pattern</td></tr><tr><td>TLS handshakes</td><td>SNI names, certificate details</td><td>Identify destinations without decrypting</td></tr><tr><td>HTTP requests</td><td>Hosts, URLs, user agents, uploads</td><td>Readable transfers and tools used</td></tr><tr><td>TCP flags and resets</td><td>Scans, SYN bursts, resets</td><td>Reconnaissance or faults</td></tr><tr><td>Timestamps</td><td>Bursts and silences</td><td>Timeline of activity</td></tr></table></div>
+<h3>Acquisition and preservation plan</h3>
+<ul><li>Get written authorization and define capture scope, location and time window.</li><li>Capture from an authorized tap or SPAN port, or collect the existing dump.</li><li>Record collector, tool and version, interface, time zone and capture filter.</li><li>Hash the original with SHA-256 immediately; store it read-only.</li><li>Analyze a verified copy and hash the copy too.</li><li>Preserve related logs in native format with metadata.</li><li>Keep a chain-of-custody record for every transfer.</li></ul>
+<h3>Chain of custody template</h3>
+<p>Evidence ID (e.g. PCAP-001) · source and capture point · collector and authority · date/time with time zone · tool and version · filename, size, SHA-256 · transfer and storage. No entries are marked complete because the dump is not analyzed in this document.</p>
+<h3>Timeline reconstruction (to complete)</h3>
+<div class="tw"><table><tr><th>Time</th><th>Observed event</th><th>Confidence / qualification</th></tr><tr><td>Pending</td><td>First packet of the capture</td><td>Check clock and time zone</td></tr><tr><td>Pending</td><td>First suspicious DNS or connection</td><td>Needs corroboration</td></tr><tr><td>Pending</td><td>Largest outbound transfer</td><td>Volume alone is not intent</td></tr><tr><td>Pending</td><td>Last related packet</td><td>Capture may be truncated</td></tr></table></div>
+<h3>Technical hypotheses</h3>
+<div class="tw"><table><tr><th>Hypothesis</th><th>Evidence required</th><th>Status</th></tr><tr><td>H1: Host sent data to an external server over HTTP or HTTPS</td><td>Large outbound flows, destination SNI or host, stream content</td><td>Untested</td></tr><tr><td>H2: DNS tunneling was used</td><td>Unusual query lengths, TXT records, high query rate</td><td>Untested</td></tr><tr><td>H3: The traffic is benign (backup, update, sync)</td><td>Known vendor domains, regular schedule, certificates</td><td>Untested</td></tr><tr><td>H4: A scan or lateral movement preceded the transfer</td><td>SYN bursts, many destinations, resets</td><td>Untested</td></tr></table></div>
+<h3>Findings and limitations</h3>
+<ul><li>No finding is claimed until the dump is analyzed; every result above is a planned check.</li><li>Encrypted traffic shows who talked to whom and when, not the content.</li><li>A capture from one point cannot show activity that bypassed that point.</li><li>Attribution needs endpoint and account evidence, which the capture alone cannot give.</li></ul>
+<h3>Recommendations</h3>
+<ul><li>Egress filtering and allow-listing for outbound traffic.</li><li>DNS monitoring and query-length alerts.</li><li>Central, time-synchronized logging with enough retention.</li><li>Network segmentation and least privilege for workstations.</li><li>Full-packet or flow capture at key choke points with a retention policy.</li><li>Documented incident procedure that preserves evidence before containment.</li></ul>
+<h3>Conclusion</h3>
+<p>A packet dump gives strong evidence of communication patterns, but its conclusions are limited by capture position, encryption and missing host data. A defensible report states what the traffic shows, labels hypotheses as unverified, and lists the extra evidence needed.</p>
+<p><small>References: Wireshark User’s Guide; NIST SP 800-86, Guide to Integrating Forensic Techniques into Incident Response; Digital Forensics Activity Handbook, Activity 3.</small></p>
+</div></div></section>
+
+<section class="act" id="a4"><button class="head"><span class="n">ACTIVITY 04</span><span class="w">SANITIZE</span><span class="d">Sanitizing packet dump storage · NIST SP 800-88 Rev. 2</span><span class="t">+</span></button>
+<div class="body"><div class="in">
+<div class="note"><b>Scope:</b> no device was sanitized and no capture file was deleted. This activity is a plan and record template for sanitizing media that holds packet dumps. No verification result or certificate is claimed.</div>
+<h3>Introduction</h3>
+<p>Packet dumps often hold sensitive data: credentials, session tokens, personal data and internal addresses. When a capture is no longer needed, or its storage is reused or disposed of, the media must be sanitized so the data cannot be recovered. Sanitization must only happen after the case, legal hold and retention rules allow it.</p>
+<h3>NIST SP 800-88 Rev. 2 (Sept 2025)</h3>
+<ul><li>Decisions are risk-based: sensitivity, media type, disposition, recovery risk.</li><li>Use techniques supported by the manufacturer, not one overwrite for every technology.</li><li>Records name the media, method, tool, operator, date, result and verification.</li><li>Verification and validation are more than seeing a tool finish.</li></ul>
+<h3>Clear, Purge, Destroy</h3>
+<div class="tw"><table><tr><th>Method</th><th>Objective</th><th>Typical approach</th><th>Reuse</th></tr><tr><td>Clear</td><td>Logical techniques against ordinary, non-invasive recovery</td><td>Supported overwrite or reset</td><td>Usually reusable if verified</td></tr><tr><td>Purge</td><td>Recovery infeasible even with laboratory techniques</td><td>Validated sanitize, secure erase or cryptographic erase</td><td>May be reusable</td></tr><tr><td>Destroy</td><td>Physical destruction, recovery infeasible</td><td>Approved shredding, disintegration, pulverization</td><td>None</td></tr></table></div>
+<h3>Where packet dumps live</h3>
+<div class="tw"><table><tr><th>Media</th><th>Characteristics</th><th>Consideration</th><th>Guidance</th></tr><tr><td>HDD (analyst laptop, NAS)</td><td>Magnetic platters, remapped sectors</td><td>Deleting the file does not remove data; account for remapped areas</td><td>Clear for lower risk; Purge or Destroy for higher</td></tr><tr><td>SSD (workstation, capture appliance)</td><td>NAND, wear-leveling, over-provisioning</td><td>Host overwrite may miss cells; use sanitize or cryptographic erase</td><td>Purge when supported, else Destroy</td></tr><tr><td>USB flash (evidence transfer)</td><td>NAND with controller wear-leveling</td><td>Generic overwrite may miss locations</td><td>Device-supported technique, else Destroy</td></tr><tr><td>Cloud storage and backups</td><td>Copies and snapshots</td><td>Delete all copies and revoke keys; rely on provider assurances</td><td>Cryptographic erase and documented provider process</td></tr></table></div>
+<h3>Method selection matrix</h3>
+<div class="tw"><table><tr><th>Factor</th><th>Question</th><th>Effect</th></tr><tr><td>Sensitivity</td><td>Does the PCAP hold credentials, personal or regulated data?</td><td>Higher means a stronger validated outcome</td></tr><tr><td>Case status</td><td>Is the capture evidence or under legal hold?</td><td>Never sanitize until release is approved</td></tr><tr><td>Technology</td><td>HDD, SSD, flash or cloud?</td><td>Choose a media-specific method</td></tr><tr><td>Disposition</td><td>Reuse, transfer, return or disposal?</td><td>Disposal may require Destroy</td></tr><tr><td>Verification</td><td>Can the result be checked reliably?</td><td>If not, escalate or Destroy</td></tr><tr><td>Authorization</td><td>Approved test media, authorized operator?</td><td>Never run without approval</td></tr></table></div>
+<h3>Proposed procedure (not executed)</h3>
+<ol><li>Get written approval and confirm the case allows release of the capture.</li><li>Confirm that a verified copy or report is kept if retention is required.</li><li>Record manufacturer, model, serial, capacity, interface, firmware, and the PCAP file names and hashes stored on it.</li><li>Record the sensitivity scenario, disposition and required outcome.</li><li>Check manufacturer instructions for the exact device.</li><li>Select the approved tool, version and settings.</li><li>Run only the approved procedure; destroy only in approved, safe facilities.</li><li>Keep tool output, logs, notes, errors and timestamps.</li><li>Verify and validate; document limitations.</li><li>Have an authorized reviewer approve before reuse, transfer or disposal.</li></ol>
+<h3>Verification and validation</h3>
+<ul><li>Keep the full log, not only a screenshot of “success”.</li><li>Confirm the logged device matches the recorded device.</li><li>Review status, errors, warnings and manufacturer output.</li><li>Check that the known PCAP files and their hashes can no longer be read where appropriate.</li><li>State what verification can and cannot prove.</li><li>Get independent review where policy requires.</li></ul>
+<h3>Record template</h3>
+<div class="tw"><table><tr><th>Field</th><th>Status</th></tr><tr><td>Record ID</td><td>ACT4-SAN-001 (template only)</td></tr><tr><td>Execution</td><td>NOT EXECUTED</td></tr><tr><td>Device, media type, serial</td><td>Not recorded</td></tr><tr><td>PCAP files stored (names, SHA-256)</td><td>Not recorded</td></tr><tr><td>Technique, tool, version</td><td>Not executed</td></tr><tr><td>Operator, date, time, logs</td><td>Not applicable</td></tr><tr><td>Verification, approval</td><td>Pending, no certificate issued</td></tr></table></div>
+<h3>Safety and governance</h3>
+<ul><li>Never sanitize personal, production, university or evidence-bearing media for a demo.</li><li>Confirm authorization, ownership and retention rules first.</li><li>Keep sanitization separate from evidence handling; it destroys data.</li><li>Escalate uncertain capability or failed verification.</li></ul>
+<h3>Conclusion</h3>
+<p>Capture storage needs the same care as the investigation: keep the evidence until it is released, then sanitize with a method matched to the media and risk. This activity delivered the review, classification, decision framework and plan only.</p>
+<p><small>References: NIST SP 800-88 Rev. 2 (csrc.nist.gov/pubs/sp/800/88/r2/final); IEEE 2883, Standard for Sanitizing Storage.</small></p>
+</div></div></section>
+
+<footer>Digital Forensics Portfolio · Seif El-Din Mohamed Gamal · 2355167</footer>
+</div>
+<script>
+document.querySelectorAll('.act .head').forEach(function(b){b.addEventListener('click',function(){var a=b.parentElement,o=!a.classList.contains('open');a.classList.toggle('open',o);b.setAttribute('aria-expanded',o)})});
+</script>
+</body>
+</html>
